@@ -1,0 +1,17 @@
+iverilog -o <output_name> <Topmodule.v> <tb.v> 
+vvp <output_name>
+
+
+covered ///
+
+covered score -t <top_module_name> -v <tb.v> -v <design.v> -vcd <vcd_file> -o <output_file.cdd>
+
+covered report -d v <file.cdd>
+
+
+// yosys runs the tcl script and generate netlist
+
+script <tcl_script_name>
+
+// perform logic optimizations using tcl commands
+opt
